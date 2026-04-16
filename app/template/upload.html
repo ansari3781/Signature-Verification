@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signature Verification</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="text-center my-4">
+            <h1>Signature Verification</h1>
+            <h3>By Palasha Pawan, Preeti Sharma, Aayushree & Sarvar</h3>
+        </div>
+        <form action="/uploadfile/" method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col">
+                    <label for="sign1">Signature 1:</label>
+                    <input type="file" id="sign1" name="sign1" accept="image/*" class="form-control" onchange="loadImage(event, 'img1')">
+                    <img id="img1" width="100%" />
+                </div>
+                <div class="col">
+                    <label for="sign2">Signature 2:</label>
+                    <input type="file" id="sign2" name="sign2" accept="image/*" class="form-control" onchange="loadImage(event, 'img2')">
+                    <img id="img2" width="100%" />
+                </div>
+            </div>
+            <div class="text-center my-4">
+                <button type="submit" class="btn btn-primary">Compare</button>
+            </div>
+        </form>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="resultModal" tabindex="-1" role="dialog" aria-labelledby="resultModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resultModalLabel">Result</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    {% if similarity < 85 %}
+                        Fake. Similarity is {{ similarity }}%
+                    {% else %}
+                        Match. Similarity is {{ similarity }}%
+                    {% endif %}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            {% if similarity is defined %}
+                $('#resultModal').modal('show');
+            {% endif %}
+            
+        });
+    </script>
+    <script>
+         $(document).ready(function() {
+        $('#resultModal').on('hidden.bs.modal', function () {
+            window.location.href = "/";
+        });
+    });
+        
+    </script>
+    <script>
+        function loadImage(event, imgId) {
+            var reader = new FileReader();
+            reader.onload = function(){
+                var output = document.getElementById(imgId);
+                output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+</body>
+</html>

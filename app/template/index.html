@@ -1,0 +1,63 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Signature Matching</title>
+</head>
+<body>
+    <h1>Signature Matching</h1>
+    <form action="/uploadfile/" method="post" enctype="multipart/form-data">
+        <label for="sign1">Signature 1:</label><br>
+        <input type="file" id="sign1" name="sign1" accept="image/*"><br>
+        <label for="sign2">Signature 2:</label><br>
+        <input type="file" id="sign2" name="sign2" accept="image/*"><br>
+        <input type="submit" value="Compare">
+    </form>
+    {% if similarity is defined %}
+    <h2>Similarity: {{ similarity }}%</h2>
+    {% endif %}
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signature Verification</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="text-center my-4">
+            <h1>Signature Verification</h1>
+            <h3>By Palasha Pawan, Preeti Sharma, Aayushree & Sarvar</h3>
+        </div>
+        <form action="/uploadfile/" method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col">
+                    <label for="sign1">Signature 1:</label>
+                    <input type="file" id="sign1" name="sign1" accept="image/*" class="form-control" onchange="loadImage(event, 'img1')">
+                    <img id="img1" width="100%" />
+                </div>
+                <div class="col">
+                    <label for="sign2">Signature 2:</label>
+                    <input type="file" id="sign2" name="sign2" accept="image/*" class="form-control" onchange="loadImage(event, 'img2')">
+                    <img id="img2" width="100%" />
+                </div>
+            </div>
+            <div class="text-center my-4">
+                <button type="submit" class="btn btn-primary">Compare</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        function loadImage(event, imgId) {
+            var reader = new FileReader();
+            reader.onload = function(){
+                var output = document.getElementById(imgId);
+                output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
+</body>
+</html>

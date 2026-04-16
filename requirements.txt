@@ -1,0 +1,6 @@
+opencv-python
+scikit-image
+fastapi[all]
+uvicorn
+jinja2
+python-multipart
